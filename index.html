@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آزمون شبیه‌ساز مرحلهٔ اول | BitMaskOly</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #162a32;
+      background: #f2f5f3;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.85; }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    :focus-visible {
+      outline: 3px solid #148771;
+      outline-offset: 5px;
+    }
+
+    .wrap { width: min(100% - 32px, 880px); margin-inline: auto; }
+    .top, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      padding-block: 20px;
+    }
+
+    .brand { font-weight: bold; letter-spacing: .04em; }
+    .top a, footer a { font-size: .9rem; text-underline-offset: 4px; }
+
+    .hero {
+      border-radius: 24px;
+      background: #133b36;
+      color: #fff;
+      padding: clamp(24px, 6vw, 64px);
+    }
+
+    h1, h2, p, dl, dd { margin: 0; }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.5; }
+    .hero p { margin-block: 10px 24px; color: #d4ebe1; }
+    .hero a {
+      display: inline-block;
+      background: #c7ef95;
+      color: #133b36;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-block: 16px 34px;
+    }
+
+    .facts div, .card {
+      background: #fff;
+      border: 1px solid #d5e1d9;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    dt { font-size: .85rem; color: #485e59; }
+    dd { font-weight: bold; }
+    h2 { font-size: 1.35rem; }
+    .intro { margin-block: 4px 14px; color: #485e59; }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card p { margin-block: 0 12px; }
+    .action {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      background: #146350;
+      border: 0;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      padding-inline: 14px;
+      text-decoration: none;
+    }
+    .action:hover { background: #103f36; }
+
+    [role="status"]:not(:empty) {
+      background: #e0eee7;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 14px;
+    }
+
+    footer { margin-top: 16px; border-top: 1px solid #d5e1d9; }
+
+    @media (max-width: 560px) {
+      .facts, .options { grid-template-columns: 1fr; }
+      .facts div { display: flex; justify-content: space-between; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap top">
+    <span class="brand" lang="en" dir="ltr">BitMaskOly</span>
+    <a href="https://t.me/BitMaskOly">کانال تلگرام</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="exam-title">
+      <h1 id="exam-title">آزمون شبیه‌ساز مرحلهٔ اول</h1>
+      <p>یک فرصت برای تمرین در شرایط آزمون و سنجش آمادگی پیش از مرحلهٔ اول.</p>
+      <a href="#registration">رفتن به بخش ثبت‌نام</a>
+    </section>
+
+    <!-- اطلاعات قطعی آزمون را اینجا وارد کنید. -->
+    <dl class="facts">
+      <div><dt>تاریخ آزمون</dt><dd>متعاقباً اعلام می‌شود</dd></div>
+      <div><dt>مهلت ثبت‌نام</dt><dd>متعاقباً اعلام می‌شود</dd></div>
+      <div><dt>هزینه</dt><dd>متعاقباً اعلام می‌شود</dd></div>
+    </dl>
+
+    <section id="registration" aria-labelledby="registration-title">
+      <h2 id="registration-title">ثبت‌نام آزمون</h2>
+      <p class="intro" id="registration-intro">این صفحه نمونه است. می‌توانید مسیر ثبت‌نام را امتحان کنید.</p>
+      <div class="options">
+        <article class="card">
+          <p>برای شرکت یک دانش‌آموز</p>
+          <button class="action" type="button" id="individual">ثبت‌نام فردی</button>
+        </article>
+        <article class="card">
+          <p>برای نمایندهٔ مدرسه یا مسئول ثبت‌نام گروهی</p>
+          <button class="action" type="button" id="school">ثبت‌نام مدارس</button>
+        </article>
+      </div>
+      <p id="registration-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span class="brand" lang="en" dir="ltr">BitMaskOly</span>
+    <a href="https://t.me/BitMaskOly">اطلاعیه‌های آزمون در تلگرام</a>
+  </footer>
+
+  <script>
+    // لینک عمومی هر فرم را بین دو گیومه روبه‌روی گزینهٔ مربوط بگذارید.
+    const formLinks = {
+      individual: "",
+      school: ""
+    };
+
+    const statusMessage = document.getElementById("registration-status");
+
+    for (const [id, url] of Object.entries(formLinks)) {
+      const button = document.getElementById(id);
+
+      if (url) {
+        const link = document.createElement("a");
+        link.className = button.className;
+        link.href = url;
+        link.textContent = button.textContent;
+        button.replaceWith(link);
+      } else {
+        button.addEventListener("click", () => {
+          statusMessage.textContent = `فرم «${button.textContent}» هنوز فعال نشده است.`;
+        });
+      }
+    }
+
+    if (formLinks.individual || formLinks.school) {
+      document.getElementById("registration-intro").textContent =
+        "نوع ثبت‌نام خود را انتخاب کنید.";
+    }
+  </script>
+</body>
+</html>
